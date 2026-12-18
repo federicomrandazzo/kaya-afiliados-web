@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Círculo Kaya · Programa de embajadoras</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Recomendá Kaya y ganá el 10% de cada venta. Quien compra con tu código se lleva 10% de descuento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordo:#481b28;
+    --bordo-osc:#36131d;
+    --crema:#fffaf0;
+    --crema-2:#f4ecdc;
+    --dorado:#b89021;
+    --negro:#1a1a1a;
+    --gris:#6b6460;
+    --linea:#e7dcc6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tenor Sans',sans-serif;color:var(--negro);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:'Marcellus',serif;font-weight:400;line-height:1.2}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* barra superior */
+  .topbar{background:var(--bordo);color:#fff;text-align:center;font-size:13.5px;letter-spacing:.06em;padding:8px 12px}
+
+  /* header */
+  header{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:40}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;max-width:1120px;margin:0 auto}
+  .marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .marca img{height:52px;width:auto}
+  .marca span{white-space:nowrap;font-size:12.5px;letter-spacing:.28em;color:var(--bordo);border-left:1px solid var(--linea);padding-left:14px;text-transform:uppercase}
+  nav.menu{display:flex;gap:22px;font-size:13.5px;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+  nav.menu a{text-decoration:none;color:var(--negro)}
+  nav.menu a:hover{color:var(--bordo)}
+
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:16px;letter-spacing:.06em;text-decoration:none;border-radius:4px;padding:15px 28px;cursor:pointer;border:1px solid var(--bordo);transition:background .15s,color .15s}
+  .btn-bordo{background:var(--bordo);color:#fff}
+  .btn-bordo:hover{background:var(--bordo-osc)}
+  .btn-linea{background:transparent;color:var(--bordo)}
+  .btn-linea:hover{background:var(--crema-2)}
+  .btn-chico{padding:10px 18px;font-size:14px}
+
+  /* hero */
+  .hero{background:var(--crema);border-bottom:1px solid var(--linea)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+  .eyebrow{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado);margin-bottom:18px}
+  .hero h1{font-size:50px;color:var(--negro);margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--bordo)}
+  .hero p.lead{font-size:19px;color:#3d3835;max-width:520px;margin-bottom:30px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .nota{font-size:14px;color:var(--gris);margin-top:18px}
+  .hero-foto{position:relative}
+  .hero-foto img.principal{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+  .burbuja{position:absolute;background:#fff;border:1px solid var(--linea);border-radius:14px;box-shadow:0 10px 30px rgba(72,27,40,.12);padding:14px 16px;font-size:14.5px;max-width:260px;line-height:1.45}
+  .burbuja.b1{left:-34px;bottom:44px}
+  .burbuja.b2{right:-22px;top:30px;max-width:210px;text-align:center}
+  .burbuja .quien{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+  .burbuja .quien svg{width:14px;height:14px;fill:#25a35a}
+  .burbuja .monto{font-family:'Marcellus',serif;font-size:28px;color:var(--bordo);line-height:1.1}
+  .burbuja .chico{font-size:12.5px;color:var(--gris)}
+  .burbuja b{color:var(--bordo);font-weight:400;border-bottom:1px solid var(--dorado)}
+
+  /* secciones */
+  section{padding:84px 0}
+  .titulo-sec{text-align:center;max-width:720px;margin:0 auto 48px}
+  .titulo-sec .eyebrow{margin-bottom:12px}
+  .titulo-sec h2{font-size:38px;margin-bottom:14px}
+  .titulo-sec p{color:var(--gris);font-size:17.5px}
+  .ornamento{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;max-width:160px}
+  .ornamento i{flex:1;height:1px;background:var(--dorado)}
+  .ornamento b{width:7px;height:7px;border:1px solid var(--dorado);transform:rotate(45deg)}
+
+  /* pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .paso{border:1px solid var(--linea);border-radius:4px;padding:34px 28px;background:#fff}
+  .paso .n{font-family:'Marcellus',serif;font-size:40px;color:var(--dorado);line-height:1;margin-bottom:16px}
+  .paso h3{font-size:24px;margin-bottom:10px}
+  .paso p{color:#47403c}
+
+  /* números */
+  .numeros{background:var(--bordo);color:#fff}
+  .numeros .titulo-sec h2{color:#fff}
+  .numeros .titulo-sec p{color:#e6d7da}
+  .numeros .eyebrow{color:#d8b85a}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
+  .kpi{border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:28px;text-align:center}
+  .kpi .v{font-family:'Marcellus',serif;font-size:52px;line-height:1;color:#fff;margin-bottom:10px}
+  .kpi .t{font-size:15.5px;color:#eadde0}
+  .calc{background:var(--crema);color:var(--negro);border-radius:6px;padding:38px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .calc h3{font-size:28px;margin-bottom:8px}
+  .calc .ayuda{color:var(--gris);font-size:15px;margin-bottom:26px}
+  .campo{margin-bottom:24px}
+  .campo label{display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:10px}
+  .campo label b{font-weight:400;color:var(--bordo);font-size:18px}
+  input[type=range]{width:100%;accent-color:var(--bordo);height:28px}
+  .opciones{display:flex;gap:10px;flex-wrap:wrap}
+  .opciones button{font-family:inherit;font-size:15px;border:1px solid var(--linea);background:#fff;border-radius:30px;padding:9px 18px;cursor:pointer;color:var(--negro)}
+  .opciones button.on{background:var(--bordo);border-color:var(--bordo);color:#fff}
+  .resultado{background:#fff;border:1px solid var(--linea);border-radius:6px;padding:32px;text-align:center}
+  .resultado .r-t{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris)}
+  .resultado .r-v{font-family:'Marcellus',serif;font-size:56px;color:var(--bordo);line-height:1.1;margin:10px 0 6px}
+  .resultado .r-s{font-size:15px;color:var(--gris)}
+  .resultado .r-a{margin-top:16px;padding-top:16px;border-top:1px solid var(--linea);font-size:15.5px}
+
+  /* condiciones */
+  .cond{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .c{display:flex;gap:20px;padding:28px;border:1px solid var(--linea);border-radius:4px;background:#fff}
+  .c .ic{flex-shrink:0;width:50px;height:50px;border-radius:50%;background:var(--crema-2);display:flex;align-items:center;justify-content:center}
+  .c .ic svg{width:24px;height:24px;stroke:var(--bordo);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .c h3{font-size:21px;margin-bottom:6px}
+  .c p{color:#47403c;font-size:16.5px}
+
+  /* guía */
+  .guia{background:var(--crema)}
+  .canales{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:60px}
+  .canal{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:30px}
+  .canal .tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dorado);margin-bottom:10px}
+  .canal h3{font-size:23px;margin-bottom:10px}
+  .canal p{color:#47403c;font-size:16px}
+  .canal ul{margin-top:12px;padding-left:18px;color:#47403c;font-size:15.5px}
+  .canal li{margin-bottom:6px}
+
+  .mensajes-tit{font-size:28px;text-align:center;margin-bottom:8px}
+  .mensajes-sub{text-align:center;color:var(--gris);margin-bottom:30px}
+  .mensajes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .msj{background:#fff;border:1px solid var(--linea);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .msj img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .msj .cuerpo{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+  .msj h4{font-family:'Marcellus',serif;font-weight:400;font-size:20px;margin-bottom:12px}
+  .wa{background:#e9f6e4;border-radius:10px 10px 10px 2px;padding:14px 16px;font-size:15.5px;line-height:1.5;flex:1;color:#1e2b1d}
+  .wa .cod{background:#fff;border-radius:3px;padding:0 5px;font-size:14.5px;letter-spacing:.04em}
+  .copiar{margin-top:14px;align-self:flex-start}
+
+  .reglas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+  .regla{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:30px}
+  .regla h3{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .regla h3 .pt{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Tenor Sans';font-size:15px;color:#fff}
+  .regla.si .pt{background:#4d7a4a}
+  .regla.no .pt{background:var(--bordo)}
+  .regla ul{list-style:none}
+  .regla li{padding:9px 0;border-bottom:1px dashed var(--linea);font-size:16px;color:#47403c}
+  .regla li:last-child{border-bottom:none}
+
+  /* faq */
+  .faq{max-width:820px;margin:0 auto}
+  details{border-bottom:1px solid var(--linea)}
+  details:first-child{border-top:1px solid var(--linea)}
+  summary{list-style:none;cursor:pointer;padding:22px 44px 22px 4px;font-size:18.5px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--bordo);font-family:'Marcellus'}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 4px 24px;color:#47403c;font-size:16.5px}
+
+  /* cierre */
+  .cierre{background:var(--bordo);color:#fff;text-align:center}
+  .cierre img.logo-bco{height:84px;margin:0 auto 22px;filter:brightness(1.15)}
+  .cierre h2{font-size:42px;margin-bottom:14px}
+  .cierre p{color:#eadde0;max-width:560px;margin:0 auto 32px;font-size:18px}
+  .cierre .btn-crema{background:var(--crema);color:var(--bordo);border-color:var(--crema)}
+  .cierre .btn-crema:hover{background:#fff}
+
+  footer{text-align:center;padding:34px 20px;font-size:14px;color:var(--gris)}
+  footer a{color:var(--bordo)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--negro);color:#fff;padding:12px 22px;border-radius:30px;font-size:15px;opacity:0;transition:all .25s;pointer-events:none;z-index:90}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:1180px){nav.menu{display:none}}
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:48px}
+    .hero h1{font-size:38px}
+    .hero p.lead{font-size:18px}
+    .burbuja.b1{left:10px;bottom:-26px}
+    .burbuja.b2{right:10px;top:-18px}
+    section{padding:60px 0}
+    .titulo-sec h2{font-size:31px}
+    .pasos,.kpis,.canales,.mensajes{grid-template-columns:1fr}
+    .cond,.reglas{grid-template-columns:1fr}
+    .calc{grid-template-columns:1fr;padding:26px 20px;gap:26px}
+    .kpi .v{font-size:44px}
+    .cierre h2{font-size:32px}
+  }
+  @media(max-width:520px){
+    .wrap{padding:0 18px}
+    .head{padding:10px 16px}
+    .marca img{height:42px}
+    .marca span{font-size:10.5px;letter-spacing:.2em;padding-left:10px}
+    .head .btn-chico{display:none}
+    .topbar{font-size:12.5px}
+    .hero h1{font-size:33px}
+    .hero .ctas .btn{width:100%}
+    .burbuja{font-size:13.5px;max-width:220px;padding:11px 13px}
+    .burbuja.b2{max-width:170px}
+    .burbuja .monto{font-size:23px}
+    .c{padding:22px 18px;gap:14px}
+    .c .ic{width:42px;height:42px}
+    .resultado .r-v{font-size:46px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Ganá el 10% de cada venta que recomiendes · Pagos mensuales en pesos</div>
+
+<header>
+  <div class="head">
+    <a class="marca" href="#inicio">
+      <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/themes/common/logo-7014816504736732214-1786278500-fcaff64d61132d5a2003fbfb91651afa1786278500-320-0.webp" alt="Kaya">
+      <span>Círculo Kaya</span>
+    </a>
+    <nav class="menu">
+      <a href="#como">Cómo funciona</a>
+      <a href="#ganancia">Cuánto ganás</a>
+      <a href="#condiciones">Condiciones</a>
+      <a href="#guia">Cómo recomendar</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-bordo btn-chico js-sumarme" href="#">Quiero sumarme</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Programa de embajadoras</div>
+      <h1>Recomendá lo que ya te hace bien y ganá el <em>10% de cada venta</em>.</h1>
+      <p class="lead">Si usás Kaya, ya lo recomendás. Ahora te pagamos por hacerlo: compartís tu código con amigas, familia y conocidos, ellos compran con <b>10% de descuento</b> y vos cobrás <b>el 10% de cada compra</b>, todos los meses.</p>
+      <div class="ctas">
+        <a class="btn btn-bordo js-sumarme" href="#">Quiero ser embajadora</a>
+        <a class="btn btn-linea" href="#como">Ver cómo funciona</a>
+      </div>
+      <p class="nota">Sin costo y sin obligación de comprar ni de publicar. Para embajadoras y embajadores.</p>
+    </div>
+    <div class="hero-foto">
+      <img class="principal" src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/df4e6656-7/webp/1080.webp" alt="Productos Kaya">
+      <div class="burbuja b2">
+        <div class="quien">Tu comisión del mes</div>
+        <div class="monto" id="burbujaMonto">$ 72.000</div>
+        <div class="chico">cobrada por transferencia</div>
+      </div>
+      <div class="burbuja b1">
+        <div class="quien"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp · Marta</div>
+        ¡Hola Sil! Te paso las tinturas que tomo a la mañana 🌿 Con mi código <b>MARTA10</b> tenés 10% off en Kaya.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Cómo funciona</div>
+      <h2>Tres pasos, sin vueltas</h2>
+      <p>No hace falta saber de redes ni vender. Alcanza con contar lo que ya usás.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="n">01</div>
+        <h3>Te sumás</h3>
+        <p>Completás un formulario corto y te damos tu <b>código personal</b> y tu <b>link</b> para compartir.</p>
+      </div>
+      <div class="paso">
+        <div class="n">02</div>
+        <h3>Recomendás</h3>
+        <p>Lo compartís como quieras: por WhatsApp, en persona, en tus redes. Quien compra con tu código se lleva <b>10% de descuento</b>.</p>
+      </div>
+      <div class="paso">
+        <div class="n">03</div>
+        <h3>Cobrás</h3>
+        <p>Cada compra hecha con tu código o tu link queda registrada sola. Todos los meses te transferimos <b>el 10% de lo vendido</b>, en pesos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUÁNTO GANÁS -->
+<section class="numeros" id="ganancia">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="eyebrow">Cuánto podés ganar</div>
+      <h2>Tus recomendaciones, convertidas en plata</h2>
+      <p>Sin topes: cuanto más recomendás, más cobrás. Y cuenta cada compra, no solo la primera.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">10%</div><div class="t">de comisión sobre cada venta</div></div>
+      <div class="kpi"><div class="v">10%</div><div class="t">de descuento para quien compra con tu código</div></div>
+      <div class="kpi"><div class="v">Todas</div><div class="t">las compras suman, también las repetidas y las tuyas</div></div>
+    </div>
+    <div class="calc">
+      <div>
+        <h3>Hacé la cuenta</h3>
+        <p class="ayuda">Es un ejemplo para que te des una idea. Movelo y mirá cómo cambia.</p>
+        <div class="campo">
+          <label>Personas que compran con tu código en el mes <b id="lblPersonas">8</b></label>
+          <input type="range" id="personas" min="1" max="40" value="8">
+        </div>
+        <div class="campo">
+          <label>Compra promedio de cada una</label>
+          <div class="opciones" id="tickets">
+            <button data-v="50000">$ 50.000</button>
+            <button data-v="90000" class="on">$ 90.000</button>
+            <button data-v="150000">$ 150.000</button>
+          </div>
+        </div>
+      </div>
+      <div class="resultado">
+        <div class="r-t">Tu comisión del mes</div>
+        <div class="r-v" id="resMes">$ 72.000</div>
+        <div class="r-s">por transferencia, en pesos</div>
+        <div class="r-a">En un año: <b id="resAnio">$ 864.000</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDICIONES -->
+<section id="condiciones">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Condiciones</div>
+      <h2>Las reglas, claras desde el principio</h2>
+    </div>
+    <div class="cond">
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6.5V8m0 8v1.5"/></svg></div>
+        <div><h3>Comisión del 10%</h3><p>Sobre el valor de cada compra hecha con tu código o tu link, sin contar el envío.</p></div>
+      </div>
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg></div>
+        <div><h3>10% de descuento</h3><p>Para quien compre con tu código, en todas sus compras. No es solo la primera vez.</p></div>
+      </div>
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <div><h3>Tus compras también cuentan</h3><p>Si comprás con tu propio código, tenés el descuento y además cobrás la comisión.</p></div>
+      </div>
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><h3>Cobro mensual</h3><p>Liquidamos a mes vencido: en los primeros días de cada mes te transferimos lo generado el mes anterior.</p></div>
+      </div>
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div><h3>Todo a la vista</h3><p>Con tu usuario ves tus ventas y tu comisión acumulada cuando quieras, sin tener que preguntar.</p></div>
+      </div>
+      <div class="c">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg></div>
+        <div><h3>Qué te pedimos</h3><p>Nombre, DNI, CUIT/CUIL y CBU, solo para poder transferirte. ¿No tenés monotributo? Te ayudamos a darlo de alta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUÍA -->
+<section class="guia" id="guia">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Cómo recomendar</div>
+      <h2>Recomendar es contar lo que te pasó</h2>
+      <p>Nadie vende mejor que alguien que lo usa. No hace falta un guion perfecto: alcanza con tu experiencia, dicha con tus palabras.</p>
+    </div>
+
+    <div class="canales">
+      <div class="canal">
+        <div class="tag">El más efectivo</div>
+        <h3>Por WhatsApp</h3>
+        <p>Un mensaje personal a quien sabés que le puede servir vale más que cien publicaciones.</p>
+        <ul>
+          <li>Escribile a cada persona, no al grupo entero.</li>
+          <li>Contá qué usás y desde cuándo.</li>
+          <li>Pasale tu código para que tenga el 10%.</li>
+        </ul>
+      </div>
+      <div class="canal">
+        <div class="tag">El más natural</div>
+        <h3>En persona</h3>
+        <p>Cuando te pregunten "¿qué te ponés en la piel?" o "¿qué es eso que tomás?", esa es la oportunidad.</p>
+        <ul>
+          <li>Llevá tu código anotado en el celular.</li>
+          <li>Mostrá el producto si lo tenés a mano.</li>
+          <li>Después mandale el link por WhatsApp.</li>
+        </ul>
+      </div>
+      <div class="canal">
+        <div class="tag">Si te gusta</div>
+        <h3>En tus redes</h3>
+        <p>Una foto de tu rutina o una historia contando tu experiencia. No hace falta mostrar la cara.</p>
+        <ul>
+          <li>Mostrá el producto en tu día a día.</li>
+          <li>Poné tu código en el texto o en la historia.</li>
+          <li>Con luz natural alcanza: no hace falta producción.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="mensajes-tit">Mensajes listos para mandar</h3>
+    <p class="mensajes-sub">Copialos, cambiá lo que quieras y poné tu código.</p>
+    <div class="mensajes">
+      <div class="msj">
+        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/08d35130-6/webp/1080.webp" alt="Línea Blanca">
+        <div class="cuerpo">
+          <h4>Línea Blanca · cosmética</h4>
+          <div class="wa" id="m1">¡Hola! Te quería contar que hace un tiempo uso la cosmética natural de Kaya para la cara y estoy encantada. Si querés probarla, con mi código <span class="cod">TUCODIGO</span> tenés 10% de descuento en kaya.com.ar 🌿</div>
+          <button class="btn btn-linea btn-chico copiar" data-m="m1">Copiar mensaje</button>
+        </div>
+      </div>
+      <div class="msj">
+        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/df4e6656-7/webp/1080.webp" alt="Línea Negra">
+        <div class="cuerpo">
+          <h4>Línea Negra · adaptógenos</h4>
+          <div class="wa" id="m2">¿Te acordás que te conté de las tinturas de hongos que tomo a la mañana? Son de Kaya, ya son parte de mi rutina. Si te dan ganas de probar, con mi código <span class="cod">TUCODIGO</span> tenés 10% off en kaya.com.ar ✨</div>
+          <button class="btn btn-linea btn-chico copiar" data-m="m2">Copiar mensaje</button>
+        </div>
+      </div>
+      <div class="msj">
+        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/1b333fad-8/webp/1080.webp" alt="Kits Kaya">
+        <div class="cuerpo">
+          <h4>Para regalar</h4>
+          <div class="wa" id="m3">Si estás buscando un regalo lindo, te recomiendo los kits de Kaya: vienen muy bien presentados y son productos naturales. Con mi código <span class="cod">TUCODIGO</span> tenés 10% de descuento 🎁</div>
+          <button class="btn btn-linea btn-chico copiar" data-m="m3">Copiar mensaje</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reglas">
+      <div class="regla si">
+        <h3><span class="pt">✓</span> Sí, contá</h3>
+        <ul>
+          <li>Tu experiencia real, con tus palabras.</li>
+          <li>Cómo lo usás y en qué momento del día.</li>
+          <li>Qué te gusta: la textura, el aroma, la rutina.</li>
+          <li>Que son productos naturales, hechos en Córdoba.</li>
+        </ul>
+      </div>
+      <div class="regla no">
+        <h3><span class="pt">✕</span> Mejor evitá</h3>
+        <ul>
+          <li>Prometer que cura o trata enfermedades.</li>
+          <li>Decir que reemplaza un medicamento o un tratamiento.</li>
+          <li>Inventar resultados que no viviste.</li>
+          <li>Mandar mensajes masivos a gente que no conocés.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>¿Te quedan dudas?</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Tengo que comprar algo para sumarme?</summary><p>No. Sumarte es gratis y no tenés que comprar nada ni cumplir un mínimo de ventas. Si sos clienta de Kaya, ya tenés lo más importante: conocer los productos.</p></details>
+      <details><summary>¿Cómo sé qué ventas son mías?</summary><p>Cada compra hecha con tu código o entrando por tu link queda registrada automáticamente a tu nombre. Con tu usuario ves tus ventas y tu comisión cuando quieras.</p></details>
+      <details><summary>¿Cuándo y cómo cobro?</summary><p>Una vez por mes, por transferencia a tu cuenta. En los primeros días de cada mes liquidamos lo generado el mes anterior.</p></details>
+      <details><summary>¿La comisión es solo por la primera compra?</summary><p>No. Cobrás el 10% de todas las compras que se hagan con tu código, también cuando la misma persona vuelve a comprar.</p></details>
+      <details><summary>¿Puedo usar mi propio código?</summary><p>Sí. Si comprás con tu código tenés el 10% de descuento y además esa compra suma para tu comisión.</p></details>
+      <details><summary>¿Sobre qué monto se calcula la comisión?</summary><p>Sobre lo que paga quien compra, sin contar el costo de envío.</p></details>
+      <details><summary>¿Por qué me piden CUIT, DNI y CBU?</summary><p>Porque te pagamos con transferencia y tenemos que registrarlo como corresponde. Si todavía no tenés monotributo, te ayudamos a hacer el trámite.</p></details>
+      <details><summary>¿Tengo que publicar en redes?</summary><p>No. Recomendás como te salga más natural: por WhatsApp, en persona o en redes. La única regla es no prometer resultados médicos: son productos naturales, no medicamentos.</p></details>
+      <details><summary>¿Pueden sumarse hombres?</summary><p>¡Claro! El Círculo Kaya es para embajadoras y embajadores.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre">
+  <div class="wrap">
+    <h2>Sumate al Círculo Kaya</h2>
+    <p>Anotate en dos minutos, recibí tu código y empezá a ganar recomendando lo que ya usás.</p>
+    <a class="btn btn-crema js-sumarme" href="#">Quiero ser embajadora</a>
+  </div>
+</section>
+
+<footer>
+  Kaya · Córdoba, Argentina · <a href="https://kaya.com.ar" target="_blank" rel="noopener">kaya.com.ar</a>
+</footer>
+
+<div class="toast" id="toast">Mensaje copiado ✓</div>
+
+<script>
+/* ===== CONFIGURACIÓN =====
+   INSCRIPCION_URL: link de alta de la app de afiliados (AfiliaTrack u otra).
+   Mientras esté vacío, el botón abre WhatsApp con un mensaje para sumarse. */
+const INSCRIPCION_URL = '';
+const WHATSAPP = '5493512065753';
+const MSJ_SUMARME = 'Hola! Quiero sumarme al Círculo Kaya como embajadora.';
+const COMISION = 0.10;
+
+const urlSumarme = INSCRIPCION_URL || ('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSJ_SUMARME));
+document.querySelectorAll('.js-sumarme').forEach(a => { a.href = urlSumarme; a.target = '_blank'; a.rel = 'noopener'; });
+
+const fmt = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const personas = document.getElementById('personas');
+let ticket = 90000;
+function calcular(){
+  const p = +personas.value;
+  const mes = p * ticket * COMISION;
+  document.getElementById('lblPersonas').textContent = p;
+  document.getElementById('resMes').textContent = fmt(mes);
+  document.getElementById('resAnio').textContent = fmt(mes * 12);
+}
+personas.addEventListener('input', calcular);
+document.querySelectorAll('#tickets button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tickets button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); ticket = +b.dataset.v; calcular();
+}));
+calcular();
+
+const toast = document.getElementById('toast');
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', async () => {
+  const txt = document.getElementById(b.dataset.m).innerText;
+  try { await navigator.clipboard.writeText(txt); } catch(e) {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800);
+}));
+</script>
+</body>
+</html>
