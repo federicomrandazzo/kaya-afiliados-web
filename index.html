@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
+<script>
+/* Tema visual (prototipo): ?tema=premium = blanco y negro · ?tema=bordo = versión actual. Se recuerda en el navegador. */
+(function(){var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('kayaTema',q);
+window.KAYA_TEMA=(q||localStorage.getItem('kayaTema')||'bordo');
+if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="premium.css">');})();
+</script>
 </head>
 <body>
 
@@ -259,6 +265,17 @@ document.querySelectorAll('#tickets button').forEach(b => b.addEventListener('cl
 }));
 calcular();
 
+</script>
+<div class="selector-tema" id="selectorTema">
+  <span>Versión</span>
+  <button data-t="bordo">Bordó</button>
+  <button data-t="premium">Blanco y negro</button>
+</div>
+<script>
+document.querySelectorAll('#selectorTema button').forEach(function(b){
+  if(b.dataset.t===window.KAYA_TEMA)b.classList.add('on');
+  b.addEventListener('click',function(){localStorage.setItem('kayaTema',b.dataset.t);location.href=location.pathname+'?tema='+b.dataset.t+location.hash;});
+});
 </script>
 </body>
 </html>

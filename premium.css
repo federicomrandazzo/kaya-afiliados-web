@@ -1,0 +1,126 @@
+/* ===== TEMA BLANCO Y NEGRO PREMIUM (prototipo para Ry) =====
+   Se carga encima de estilos.css cuando el tema elegido es "premium".
+   Paleta de Ry: blanco #FFFFFF, negro #000000, dorado #b9985a (detalles),
+   verde #4aa35a (acentos / beneficios), grises para cortar. */
+:root{
+  --bordo:#000000;
+  --bordo-osc:#1f1f1f;
+  --crema:#f4f4f2;
+  --crema-2:#ececea;
+  --dorado:#b9985a;
+  --negro:#000000;
+  --gris:#6e6e6e;
+  --linea:#e3e3e3;
+  --verde:#4aa35a;
+  --gris-osc:#1c1c1c;
+}
+
+/* barra superior y encabezado */
+.topbar{background:#000;color:var(--dorado);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+header{border-bottom:1px solid #ececec}
+.marca span{color:#000;border-left-color:var(--dorado)}
+nav.menu a:hover{color:var(--dorado)}
+.btn-bordo{background:#000;border-color:#000;color:#fff}
+.btn-bordo:hover{background:#000;color:var(--dorado);border-color:var(--dorado)}
+.btn-linea{color:#000;border-color:#000}
+
+/* hero negro con dorado */
+.hero{background:#000;border-bottom:1px solid #000;color:#fff}
+.hero .eyebrow{color:var(--dorado)}
+.hero h1{color:#fff}
+.hero h1 em{color:var(--dorado)}
+.hero p.lead{color:#cfcfcf}
+.hero p.lead b{color:#fff}
+.hero .nota{color:#8f8f8f}
+.hero .btn-bordo{background:var(--dorado);border-color:var(--dorado);color:#000}
+.hero .btn-bordo:hover{background:#c9ab72;color:#000}
+.hero .btn-linea{color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .btn-linea:hover{background:rgba(255,255,255,.08)}
+.hero-foto img.principal{border-radius:2px;box-shadow:0 0 0 1px rgba(185,152,90,.35)}
+.burbuja{border-color:#e9e3d6;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.burbuja .monto{color:var(--verde)}
+.burbuja b{color:#000;border-bottom-color:var(--dorado)}
+
+/* títulos de sección */
+.titulo-sec .eyebrow,.eyebrow{color:var(--dorado)}
+.ornamento i{background:var(--dorado)}
+.ornamento b{border-color:var(--dorado)}
+
+/* pasos */
+.paso{border-color:#e6e6e6}
+.paso .n{color:var(--dorado)}
+
+/* cuánto ganás: gris oscuro con dorado */
+.numeros{background:var(--gris-osc)}
+.numeros .eyebrow{color:var(--dorado)}
+.numeros .titulo-sec p{color:#bdbdbd}
+.kpi{border-color:rgba(185,152,90,.35)}
+.kpi .v{color:var(--dorado)}
+.kpi .t{color:#d6d6d6}
+.calc{background:#fff}
+.campo label b{color:#000}
+input[type=range]{accent-color:#000}
+.opciones button.on{background:#000;border-color:#000}
+.resultado{border-color:#e6e6e6}
+.resultado .r-v{color:#000}
+.resultado .r-a b{color:var(--verde)}
+
+/* condiciones */
+.c{border-color:#e8e8e8}
+.c .ic{background:#000}
+.c .ic svg{stroke:var(--dorado)}
+
+/* secciones grises claras */
+.guia{background:var(--crema)}
+.canal .tag{color:var(--dorado)}
+a.canal-link:hover{border-color:#000}
+.regla.si .pt{background:var(--verde)}
+.regla.no .pt{background:#000}
+
+/* preguntas */
+summary::after{color:var(--dorado)}
+
+/* cierre negro con dorado */
+.cierre{background:#000}
+.cierre h2{color:var(--dorado)}
+.cierre p{color:#cfcfcf}
+.cierre .btn-crema{background:var(--dorado);border-color:var(--dorado);color:#000}
+.cierre .btn-crema:hover{background:#c9ab72}
+footer a{color:#000}
+
+/* academia */
+.hero-acad{background:#000}
+.hero-acad h1{color:#fff}
+.hero-acad .eyebrow{color:var(--dorado)}
+.hero-acad p{color:#cfcfcf}
+.hero-acad .chips a{border-color:rgba(185,152,90,.55);color:var(--dorado)}
+.hero-acad .chips a:hover{background:rgba(185,152,90,.12)}
+.video .marco{background:#111;border-color:#222}
+.video .pronto small{color:var(--dorado)}
+.tabs button{border-color:#000;color:#000}
+.tabs button.on{background:#000;color:var(--dorado)}
+.prod .nuevo{background:var(--dorado);color:#000}
+.prod .apodo{color:var(--dorado)}
+.prod .fila b{color:#000}
+.prod .ojo{background:#f6f3ec;border-left-color:var(--dorado)}
+.prod .ojo b{color:#000}
+.intro-linea{background:#fff;border-color:#e6e6e6}
+
+.toast{background:var(--verde)}
+
+/* selector de versión */
+.selector-tema{background:#000;color:#fff}
+.selector-tema{border-color:#333}
+.selector-tema span{color:#9a9a9a}
+.selector-tema button.on{background:var(--dorado);color:#000}
+
+/* ajustes */
+.burbuja{color:#111}
+header{background:#000;border-bottom:1px solid rgba(185,152,90,.3)}
+.marca span{color:var(--dorado);border-left-color:rgba(185,152,90,.5)}
+nav.menu a{color:#e6e6e6}
+nav.menu a:hover,nav.menu a.activo{color:var(--dorado)}
+header .btn-bordo{background:transparent;border-color:var(--dorado);color:var(--dorado)}
+header .btn-bordo:hover{background:var(--dorado);color:#000}
+.topbar{border-bottom:1px solid #161616}
+@media(max-width:520px){.topbar{font-size:10px;letter-spacing:.06em;padding:7px 8px}}
