@@ -41,7 +41,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
   <div class="wrap">
     <div class="eyebrow">Academia Kaya</div>
     <h1>Todo lo que necesitás para recomendar</h1>
-    <p>Videos de Ry y Sofi, mensajes listos para mandar y una guía rápida de cada producto. Volvé cada vez que lo necesites.</p>
+    <p>Videos de Ry y Sofi, mensajes listos para mandar y una guía con lo básico de cada producto, para consultar cuando lo necesites.</p>
     <div class="chips">
       <a href="#videos">▶ Videos</a>
       <a href="#recomendar">💬 Cómo recomendar</a>
@@ -57,7 +57,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <div class="ornamento"><i></i><b></b><i></i></div>
       <div class="eyebrow">Videos</div>
       <h2>Aprendé con Ry y Sofi</h2>
-      <p>Videos cortos para que te animes a contar tu experiencia, en WhatsApp o en redes. No hace falta ser influencer.</p>
+      <p>Videos cortos con consejos para contar tu experiencia por WhatsApp o en redes.</p>
     </div>
     <div class="videos" id="listaVideos"></div>
   </div>
@@ -69,15 +69,15 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
     <div class="titulo-sec">
       <div class="ornamento"><i></i><b></b><i></i></div>
       <div class="eyebrow">Cómo recomendar</div>
-      <h2>Recomendar es contar lo que te pasó</h2>
-      <p>Nadie vende mejor que alguien que lo usa. No hace falta un guion perfecto: alcanza con tu experiencia, dicha con tus palabras.</p>
+      <h2>Cómo recomendar Kaya</h2>
+      <p>Lo que mejor funciona es contar tu propia experiencia, con tus palabras. Acá van algunas ideas según dónde lo compartas.</p>
     </div>
 
     <div class="canales">
       <div class="canal">
-        <div class="tag">El más efectivo</div>
+        <div class="tag">El que más funciona</div>
         <h3>Por WhatsApp</h3>
-        <p>Un mensaje personal a quien sabés que le puede servir vale más que cien publicaciones.</p>
+        <p>Un mensaje personal a alguien que sabés que le puede interesar suele dar mejores resultados que una publicación.</p>
         <ul>
           <li>Escribile a cada persona, no al grupo entero.</li>
           <li>Contá qué usás y desde cuándo.</li>
@@ -85,9 +85,9 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
         </ul>
       </div>
       <div class="canal">
-        <div class="tag">El más natural</div>
+        <div class="tag">En el día a día</div>
         <h3>En persona</h3>
-        <p>Cuando te pregunten "¿qué te ponés en la piel?" o "¿qué es eso que tomás?", esa es la oportunidad.</p>
+        <p>Cuando alguien te pregunte qué te ponés en la piel o qué es lo que tomás, es un buen momento para contarle.</p>
         <ul>
           <li>Llevá tu código anotado en el celular.</li>
           <li>Mostrá el producto si lo tenés a mano.</li>
@@ -101,7 +101,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
         <ul>
           <li>Mostrá el producto en tu día a día.</li>
           <li>Poné tu código en el texto o en la historia.</li>
-          <li>Con luz natural alcanza: no hace falta producción.</li>
+          <li>Con luz natural es suficiente.</li>
         </ul>
       </div>
     </div>
@@ -165,7 +165,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <div class="ornamento"><i></i><b></b><i></i></div>
       <div class="eyebrow">Guía rápida</div>
       <h2>Qué es cada producto</h2>
-      <p>Un ayudamemoria para cuando te pregunten. Para qué es, cuándo se usa y qué tener en cuenta.</p>
+      <p>Para tener a mano cuando te pregunten: para qué sirve cada producto, cuándo se usa y qué tener en cuenta.</p>
     </div>
     <div class="tabs">
       <button data-l="negra" class="on">Línea Negra · adaptógenos</button>
@@ -214,7 +214,7 @@ const VIDEOS = [
 const IMG = 'https://acdn-us.mitiendanube.com/stores/004/998/152/products/';
 const LINEAS = {
   negra: {
-    intro: '<b>Tinturas madre de hongos y plantas adaptógenas, en frascos de 50 ml.</b> Se toman de 5 a 10 gotas, una o dos veces por día, en un vaso de agua o una infusión tibia (no más de 60°). Hay que agitarlas antes de usar. No son una pastilla de efecto inmediato: funcionan con constancia, como un pequeño ritual diario.',
+    intro: '<b>Tinturas madre de hongos y plantas adaptógenas, en frascos de 50 ml.</b> Se toman de 5 a 10 gotas, una o dos veces por día, en un vaso de agua o una infusión tibia (no más de 60°). Hay que agitarlas antes de usar. Los resultados se notan con el uso sostenido, no de un día para el otro.',
     items: [
       {n:'Melena de León', apodo:'El hongo de la memoria y el enfoque', img:'6-d94b21cb7f5e3ebd4c17455800481228-480-0.webp',
        que:'Acompaña la memoria, la concentración y la claridad mental. Es de los más pedidos.',
@@ -227,7 +227,7 @@ const LINEAS = {
        para:'Estrés, irritabilidad, sobreexigencia, mal descanso. Muy elegida en la perimenopausia.',
        ojo:'Consultar si toma medicación hormonal, ansiolíticos o tiene problemas de tiroides. No en embarazo.'},
       {n:'Reishi', apodo:'El hongo de la calma y el descanso', img:'4-624d96c2aff3cce4da17455786623169-480-0.webp',
-       que:'Adaptógeno antiestrés: promueve calma, equilibrio y un descanso más profundo.',
+       que:'Adaptógeno que ayuda con el estrés y favorece la calma y un descanso más profundo.',
        cuando:'Al atardecer o a la noche, antes de descansar. Evitar a la mañana si hay que estar activa.',
        para:'Tensión, estrés emocional, dificultad para dormir profundo.',
        ojo:'Consultar si toma anticoagulantes o tiene la presión muy baja. No en embarazo.'},
@@ -268,7 +268,7 @@ const LINEAS = {
        ojo:'Consultar si toma anticoagulantes. No en embarazo ni lactancia.'},
       {n:'Vitex', nuevo:true, apodo:'La planta del equilibrio femenino', img:'vitex-50ml-e7ac4f4aadf9d2c3c917906292416486-480-0.webp',
        que:'Acompaña el equilibrio hormonal femenino y el ciclo menstrual. No contiene hormonas.',
-       cuando:'En cualquier momento del día. Lo importante es la constancia: al menos 3 meses.',
+       cuando:'En cualquier momento del día. Conviene tomarlo de forma constante durante al menos 3 meses.',
        para:'Molestias del ciclo (hinchazón, cambios de humor), ciclos irregulares, perimenopausia.',
        ojo:'No en embarazo ni lactancia. Consultar si toma anticonceptivos. No es un anticonceptivo.'},
     ]
@@ -278,19 +278,19 @@ const LINEAS = {
     items: [
       {n:'Tremella Sérum', nuevo:true, apodo:'Hidratación profunda y luminosidad', img:'serum-52baae101dbcff32f817895927832478-1024-1024.webp',
        que:'Sérum de Tremella, niacinamida y aloe vera. Hidrata, ilumina y empareja el tono. Vegano, 30 ml.',
-       cuando:'Mañana y noche: 5 a 7 gotas en cara, cuello y escote, sobre la piel limpia y algo húmeda. Después, la crema.',
-       para:'Todo tipo de piel, también sensibles o con rosácea. Tip: guardado en la heladera es todavía más calmante.',
-       ojo:'Se complementa con la tintura de Tremella: belleza por dentro y por fuera.'},
+       cuando:'Mañana y noche, 5 a 7 gotas en cara, cuello y escote, sobre la piel limpia y algo húmeda. Después, la crema.',
+       para:'Todo tipo de piel, también sensibles o con rosácea. Si se guarda en la heladera, es todavía más calmante.',
+       ojo:'Se complementa con la tintura de Tremella de la Línea Negra.'},
       {n:'Aceite de Rosa Mosqueta', apodo:'El regenerador', img:'kaya-2025-05_12-baja-632c832d1f3c3818a117498374609591-1024-1024.webp',
        que:'Orgánico y prensado en frío. Ayuda a atenuar manchas, marcas y líneas de expresión.',
        cuando:'A la noche, sobre la piel limpia, como último paso. Unas gotas con masajes hacia arriba.',
        para:'Pieles con manchas, marcas o signos de la edad. También pieles secas o agrietadas.',
-       ojo:'Diferencia con la jojoba: la rosa mosqueta regenera; la jojoba equilibra e hidrata liviano.'},
+       ojo:'Si dudan entre los dos aceites, la rosa mosqueta es para regenerar y la jojoba para hidratar y equilibrar.'},
       {n:'Aceite de Jojoba', apodo:'El equilibrante', img:'40-a7adea126884c5496117456189894306-1024-1024.webp',
        que:'Una cera líquida que hidrata sin tapar los poros y se absorbe muy rápido. En 30, 60 y 125 ml.',
        cuando:'Mañana o noche, en rostro y cuerpo. Se puede combinar con la rosa mosqueta.',
        para:'Todo tipo de piel, incluso mixta o grasa, porque equilibra el sebo.',
-       ojo:'Es el más versátil de la línea: buen primer producto para quien recién empieza.'},
+       ojo:'Es el más versátil de la línea y un buen primer producto para quien recién empieza.'},
       {n:'Crema Antiage Día & Noche', apodo:'Hidratación diaria', img:'54-a1f5b5c2e966ec8de017787722185066-1024-1024.webp',
        que:'Crema facial con jojoba, rosa mosqueta y aceite de rosas.',
        cuando:'De día y de noche, después del sérum o del aceite.',
@@ -307,10 +307,10 @@ const LINEAS = {
        para:'Quien quiere una limpieza rápida y suave.',
        ojo:'Se puede usar sola o antes de la leche de limpieza.'},
       {n:'Bálsamo Labial Tremella', nuevo:true, apodo:'Mucho más que un bálsamo', img:'balsamo-2-32873777f59dadd9df17895927170940-1024-1024.webp',
-       que:'100% natural: manteca de cacao, karité, caléndula, coco y Tremella. Repara y protege. 20 g.',
+       que:'100% natural, con manteca de cacao, karité, caléndula, coco y Tremella. Repara y protege. 20 g.',
        cuando:'Las veces que haga falta. A la noche, una capa generosa como tratamiento.',
-       para:'Labios secos o agrietados. Multiuso: cutículas, codos, talones, nariz irritada por el resfrío.',
-       ojo:'Sin parabenos ni fragancias artificiales: apto para pieles sensibles.'},
+       para:'Labios secos o agrietados. También sirve para cutículas, codos, talones o la nariz irritada por el resfrío.',
+       ojo:'No tiene parabenos ni fragancias artificiales, así que es apto para pieles sensibles.'},
       {n:'Mist del Bosque', apodo:'Bruma botánica', img:'kaya-2025-05_18-baja-7f82218d53dd06853d17498369610573-1024-1024.webp',
        que:'Bruma de eucalipto, menta, romero, clavo, pino y enebro. Sensación de aire fresco de bosque. 100 ml.',
        cuando:'En el ambiente, la almohada o la ropa. Agitar antes de usar.',
