@@ -8,12 +8,12 @@
 <meta name="description" content="Recomendá Kaya y ganá el 10% de cada venta. Quien compra con tu código se lleva 10% de descuento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <script>
-/* Tema visual (prototipo): ?tema=premium = blanco y negro · ?tema=bordo = versión actual. Se recuerda en el navegador. */
-(function(){var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('kayaTema',q);
-window.KAYA_TEMA=(q||localStorage.getItem('kayaTema')||'bordo');
+/* Tema visual: por defecto blanco y negro premium (elegido por Ry, 19/12/2026). ?tema=bordo = versión anterior. Se recuerda en el navegador. */
+(function(){var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('kayaTemaV2',q);
+window.KAYA_TEMA=(q||localStorage.getItem('kayaTemaV2')||'premium');
 if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="premium.css">');})();
 </script>
 </head>
@@ -52,7 +52,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <p class="nota">Sin costo y sin obligación de comprar ni de publicar. Para embajadoras y embajadores.</p>
     </div>
     <div class="hero-foto">
-      <img class="principal" src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/df4e6656-7/webp/1080.webp" alt="Productos Kaya">
+      <img class="principal" src="img/book/12-melena-caja-vertical.webp" alt="Melena de León de Kaya con su caja negra">
       <div class="burbuja b2">
         <div class="quien">Tu comisión del mes</div>
         <div class="monto" id="burbujaMonto">$ 72.000</div>
@@ -94,6 +94,17 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
     </div>
   </div>
 </section>
+
+<!-- BANDA: CÍRCULO CHICO -->
+<div class="banda" style="background-image:url('img/book/01-portada-cajas-piedra.webp')">
+  <div class="wrap">
+    <div class="banda-txt">
+      <div class="eyebrow">Círculo Kaya</div>
+      <h2>Un círculo chico, a propósito.</h2>
+      <p>Lo formamos con clientas que ya conocen y usan Kaya. Por eso cada recomendación tiene peso: viene de alguien que sabe de lo que habla.</p>
+    </div>
+  </div>
+</div>
 
 <!-- CUÁNTO GANÁS -->
 <section class="numeros" id="ganancia">
@@ -172,6 +183,28 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
   </div>
 </section>
 
+<!-- LAS DOS LÍNEAS -->
+<section class="lineas-sec" id="lineas">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Lo que vas a recomendar</div>
+      <h2>Dos líneas, una misma filosofía</h2>
+      <p>Adaptógenos para el bienestar de todos los días y cosmética natural para la piel y el pelo.</p>
+    </div>
+    <div class="lineas">
+      <a class="linea-tile" href="academia.html?linea=negra#guia-productos">
+        <img src="img/book/16-linea-negra-pedestales.webp" alt="Tinturas de la Línea Negra" loading="lazy">
+        <div class="lt-txt"><small>Línea Negra</small><h3>Adaptógenos</h3><p>Tinturas de hongos y plantas para la energía, la calma, el foco y el descanso.</p><span>Ver la guía →</span></div>
+      </a>
+      <a class="linea-tile blanca" href="academia.html?linea=blanca#guia-productos">
+        <img src="img/book/23-portada-jojoba-blanca.webp" alt="Aceite de jojoba de la Línea Blanca" loading="lazy">
+        <div class="lt-txt"><small>Línea Blanca</small><h3>Cosmética natural</h3><p>Aceites, sérum y cuidado diario para rostro, cuerpo y cabello.</p><span>Ver la guía →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ACADEMIA (teaser) -->
 <section class="guia" id="academia">
   <div class="wrap">
@@ -179,23 +212,32 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <div class="ornamento"><i></i><b></b><i></i></div>
       <div class="eyebrow">Academia Kaya</div>
       <h2>Todo lo que necesitás para recomendar</h2>
-      <p>Videos de Ry y Sofi, mensajes listos para mandar y una guía rápida de cada producto para que sepas qué es cada cosa.</p>
+      <p>Videos de Ry y Sofi, mensajes listos para mandar, fotos para compartir y una guía rápida de cada producto.</p>
     </div>
-    <div class="canales">
-      <a class="canal canal-link" href="academia.html#videos">
+    <div class="canales cuatro">
+      <a class="canal canal-link con-foto" href="academia.html#videos">
+        <img src="img/book/min/27-ritual-gua-sha.webp" alt="" loading="lazy">
         <div class="tag">Videos</div>
         <h3>Aprendé con Ry y Sofi</h3>
         <p>Cómo grabar con el celular, cómo subir una historia y cómo contar tu experiencia.</p>
       </a>
-      <a class="canal canal-link" href="academia.html#recomendar">
+      <a class="canal canal-link con-foto" href="academia.html#recomendar">
+        <img src="img/book/min/13-unboxing-melena.webp" alt="" loading="lazy">
         <div class="tag">Mensajes</div>
         <h3>Cómo recomendar</h3>
         <p>Por WhatsApp, en persona o en redes, con mensajes listos para copiar y mandar.</p>
       </a>
-      <a class="canal canal-link" href="academia.html#guia-productos">
+      <a class="canal canal-link con-foto" href="academia.html#guia-productos">
+        <img src="img/book/min/21-ingredientes-macro.webp" alt="" loading="lazy">
         <div class="tag">Guía rápida</div>
         <h3>Qué es cada producto</h3>
         <p>Línea Negra y Línea Blanca: para qué es, cuándo se usa y qué tener en cuenta.</p>
+      </a>
+      <a class="canal canal-link con-foto" href="academia.html#fotos">
+        <img src="img/book/min/29-yin-yang-cajas.webp" alt="" loading="lazy">
+        <div class="tag">Fotos</div>
+        <h3>Fotos para compartir</h3>
+        <p>30 fotos profesionales de Kaya para tus historias y publicaciones, listas para bajar.</p>
       </a>
     </div>
     <div style="text-align:center"><a class="btn btn-bordo" href="academia.html">Entrar a la Academia</a></div>
@@ -224,7 +266,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
 </section>
 
 <!-- CIERRE -->
-<section class="cierre">
+<section class="cierre con-foto" style="background-image:url('img/book/30-portada-cierre-dualidad.webp')">
   <div class="wrap">
     <h2>Sumate al Círculo Kaya</h2>
     <p>Anotate en dos minutos, recibí tu código y empezá a ganar recomendando lo que ya usás.</p>
@@ -268,13 +310,13 @@ calcular();
 </script>
 <div class="selector-tema" id="selectorTema">
   <span>Versión</span>
-  <button data-t="bordo">Bordó</button>
   <button data-t="premium">Blanco y negro</button>
+  <button data-t="bordo">Bordó</button>
 </div>
 <script>
 document.querySelectorAll('#selectorTema button').forEach(function(b){
   if(b.dataset.t===window.KAYA_TEMA)b.classList.add('on');
-  b.addEventListener('click',function(){localStorage.setItem('kayaTema',b.dataset.t);location.href=location.pathname+'?tema='+b.dataset.t+location.hash;});
+  b.addEventListener('click',function(){localStorage.setItem('kayaTemaV2',b.dataset.t);location.href=location.pathname+'?tema='+b.dataset.t+location.hash;});
 });
 </script>
 </body>

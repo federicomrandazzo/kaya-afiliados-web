@@ -124,3 +124,50 @@ header .btn-bordo{background:transparent;border-color:var(--dorado);color:var(--
 header .btn-bordo:hover{background:var(--dorado);color:#000}
 .topbar{border-bottom:1px solid #161616}
 @media(max-width:520px){.topbar{font-size:10px;letter-spacing:.06em;padding:7px 8px}}
+
+/* ===== Pulido con el book de fotos (19/12/2026) =====
+   Referencia: fotos de Kaya sobre negro, satén y piedra, luz cálida dorada, logo en Cinzel. */
+:root{--oro-grad:linear-gradient(100deg,#e3c98f 0%,#b9985a 45%,#8a6a33 100%)}
+.eyebrow,.topbar,.marca span,nav.menu a,.tabs button,.lt-txt small,.gal-cat,.canal .tag,.resultado .r-t,.prod .fila b,.btn{font-family:'Cinzel',serif}
+.eyebrow{letter-spacing:.34em;font-size:12.5px}
+.btn{border-radius:0;text-transform:uppercase;letter-spacing:.16em;font-size:13.5px;padding:16px 30px}
+.btn-chico{font-size:12px;padding:11px 18px}
+.paso,.c,.canal,.prod,.regla,.resultado,.calc,.kpi,.linea-tile,.banner-linea,.msj,.video .marco,.intro-linea{border-radius:0}
+.opciones button,.tabs button{border-radius:0}
+
+/* hero: negro con brillo cálido, como la luz de las fotos */
+.hero{background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(185,152,90,.20),transparent 70%),#000}
+.hero h1 em,.cierre h2,.banda h2 em{background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-foto img.principal{box-shadow:none;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%)}
+.hero .btn-bordo{background:var(--oro-grad);border-color:#b9985a}
+.cierre .btn-crema,.btn-dorado{background:var(--oro-grad);border-color:#b9985a;color:#000}
+
+/* pasos con filete dorado */
+.paso{border-top:2px solid var(--dorado);background:#fff}
+.paso .n{font-family:'Cinzel',serif;font-size:36px}
+
+/* banda */
+.banda .eyebrow{color:var(--dorado)}
+.banda h2{color:#fff}
+
+/* cuánto ganás */
+.numeros{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(185,152,90,.12),transparent 70%),#111}
+.calc{background:#f6f5f2}
+
+/* líneas y tarjetas */
+.lineas-sec{background:#fff}
+a.canal-link:hover{border-color:var(--dorado)}
+.canal.con-foto{border-color:#e6e6e6}
+.guia{background:#f4f4f2}
+
+/* academia */
+.hero-acad.con-foto::before{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.55))}
+.hero-acad h1{color:#fff}
+.banner-linea.blanca{background:#f4f1ea}
+.intro-linea{border-left:2px solid var(--dorado);text-align:left}
+.prod .ft{background:#f6f5f2}
+.prod{border-color:#e8e8e8}
+.prod .ojo{background:#f7f5ef}
+.galeria-sec{background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(185,152,90,.12),transparent 70%),#000}
+.video .marco{border-color:#1a1a1a}
+.cierre.con-foto::before{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.6))}

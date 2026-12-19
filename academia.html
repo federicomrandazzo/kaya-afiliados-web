@@ -8,12 +8,12 @@
 <meta name="description" content="Videos, mensajes listos y guía rápida de productos para las embajadoras del Círculo Kaya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <script>
-/* Tema visual (prototipo): ?tema=premium = blanco y negro · ?tema=bordo = versión actual. Se recuerda en el navegador. */
-(function(){var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('kayaTema',q);
-window.KAYA_TEMA=(q||localStorage.getItem('kayaTema')||'bordo');
+/* Tema visual: por defecto blanco y negro premium (elegido por Ry, 19/12/2026). ?tema=bordo = versión anterior. Se recuerda en el navegador. */
+(function(){var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('kayaTemaV2',q);
+window.KAYA_TEMA=(q||localStorage.getItem('kayaTemaV2')||'premium');
 if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="premium.css">');})();
 </script>
 </head>
@@ -31,20 +31,22 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <a href="index.html">El programa</a>
       <a href="#videos">Videos</a>
       <a href="#recomendar">Cómo recomendar</a>
+      <a href="#fotos">Fotos</a>
       <a href="#guia-productos">Guía de productos</a>
     </nav>
     <a class="btn btn-bordo btn-chico js-sumarme" href="#">Quiero sumarme</a>
   </div>
 </header>
 
-<div class="hero-acad">
+<div class="hero-acad con-foto" style="background-image:url('img/book/20-ingredientes-banner.webp')">
   <div class="wrap">
     <div class="eyebrow">Academia Kaya</div>
     <h1>Todo lo que necesitás para recomendar</h1>
-    <p>Videos de Ry y Sofi, mensajes listos para mandar y una guía rápida de cada producto. Volvé cada vez que lo necesites.</p>
+    <p>Videos de Ry y Sofi, mensajes listos para mandar, fotos para compartir y una guía rápida de cada producto. Volvé cada vez que lo necesites.</p>
     <div class="chips">
       <a href="#videos">▶ Videos</a>
       <a href="#recomendar">💬 Cómo recomendar</a>
+      <a href="#fotos">📷 Fotos para compartir</a>
       <a href="#guia-productos">📖 Guía de productos</a>
     </div>
   </div>
@@ -110,7 +112,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
     <p class="mensajes-sub">Copialos, cambiá lo que quieras y poné tu código.</p>
     <div class="mensajes">
       <div class="msj">
-        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/08d35130-6/webp/1080.webp" alt="Línea Blanca">
+        <img src="img/book/min/24-jojoba-rodillo.webp" alt="Línea Blanca" loading="lazy">
         <div class="cuerpo">
           <h4>Línea Blanca · cosmética</h4>
           <div class="wa" id="m1">¡Hola! Te quería contar que hace un tiempo uso la cosmética natural de Kaya para la cara y estoy encantada. Si querés probarla, con mi código <span class="cod">TUCODIGO</span> tenés 10% de descuento en kaya.com.ar 🌿</div>
@@ -118,7 +120,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
         </div>
       </div>
       <div class="msj">
-        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/df4e6656-7/webp/1080.webp" alt="Línea Negra">
+        <img src="img/book/min/17-melena-cordyceps-reishi.webp" alt="Línea Negra" loading="lazy">
         <div class="cuerpo">
           <h4>Línea Negra · adaptógenos</h4>
           <div class="wa" id="m2">¿Te acordás que te conté de las tinturas de hongos que tomo a la mañana? Son de Kaya, ya son parte de mi rutina. Si te dan ganas de probar, con mi código <span class="cod">TUCODIGO</span> tenés 10% off en kaya.com.ar ✨</div>
@@ -126,7 +128,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
         </div>
       </div>
       <div class="msj">
-        <img src="https://acdn-us.mitiendanube.com/stores/004/998/152/media/1b333fad-8/webp/1080.webp" alt="Kits Kaya">
+        <img src="img/book/min/14-detalle-cajas-logo.webp" alt="Cajas de regalo Kaya" loading="lazy">
         <div class="cuerpo">
           <h4>Para regalar</h4>
           <div class="wa" id="m3">Si estás buscando un regalo lindo, te recomiendo los kits de Kaya: vienen muy bien presentados y son productos naturales. Con mi código <span class="cod">TUCODIGO</span> tenés 10% de descuento 🎁</div>
@@ -158,6 +160,28 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
   </div>
 </section>
 
+<!-- FOTOS PARA COMPARTIR -->
+<section class="galeria-sec" id="fotos">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <div class="ornamento"><i></i><b></b><i></i></div>
+      <div class="eyebrow">Fotos para compartir</div>
+      <h2>El book de las embajadoras</h2>
+      <p>Fotos profesionales de Kaya para que acompañes tus mensajes, historias y publicaciones. Tocá una para verla grande y bajarla. Sumale siempre tu código.</p>
+      <a class="btn btn-dorado" href="img/book/Kaya-fotos-embajadoras.zip" download>Descargar las 30 fotos (7 MB)</a>
+    </div>
+    <div id="galeria"></div>
+  </div>
+</section>
+
+<div class="visor" id="visor" hidden>
+  <button class="v-cerrar" aria-label="Cerrar">×</button>
+  <button class="v-nav v-ant" aria-label="Anterior">‹</button>
+  <img id="visorImg" alt="">
+  <button class="v-nav v-sig" aria-label="Siguiente">›</button>
+  <div class="v-pie"><span id="visorTit"></span><a class="btn btn-dorado btn-chico" id="visorBajar" download>Descargar foto</a></div>
+</div>
+
 <!-- GUÍA DE PRODUCTOS -->
 <section id="guia-productos">
   <div class="wrap">
@@ -171,6 +195,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
       <button data-l="negra" class="on">Línea Negra · adaptógenos</button>
       <button data-l="blanca">Línea Blanca · cosmética</button>
     </div>
+    <div class="banner-linea"><img id="bannerLinea" alt=""></div>
     <div class="intro-linea" id="introLinea"></div>
     <div class="productos" id="listaProductos"></div>
     <p class="aviso-guia">Esta guía es para orientarte, no reemplaza la consulta médica. Ante dudas de salud, embarazo o medicación, la persona tiene que consultar con su médico. Y para cualquier pregunta sobre los productos, el equipo de Kaya está para ayudar.</p>
@@ -178,7 +203,7 @@ if(window.KAYA_TEMA==='premium')document.write('<link rel="stylesheet" href="pre
 </section>
 
 <!-- CIERRE -->
-<section class="cierre">
+<section class="cierre con-foto" style="background-image:url('img/book/05-portada-dualidad-kaya.webp')">
   <div class="wrap">
     <h2>¿Todavía no sos embajadora?</h2>
     <p>Sumate al Círculo Kaya, recibí tu código y empezá a ganar el 10% de cada venta que recomiendes.</p>
@@ -204,10 +229,10 @@ const MSJ_SUMARME = 'Hola! Quiero sumarme al Círculo Kaya como embajadora.';
    Sin yt ni archivo, se muestra como "Próximamente".
    vertical: true para videos de celular (reels / historias). */
 const VIDEOS = [
-  {titulo:'Cómo grabar con el celular', quien:'Con Sofi', yt:'', archivo:'', vertical:true},
-  {titulo:'Cómo subir una historia o un reel', quien:'Con Sofi', yt:'', archivo:'', vertical:true},
-  {titulo:'Cómo contar tu experiencia', quien:'Con Ry', yt:'', archivo:'', vertical:true},
-  {titulo:'La Línea Negra, explicada', quien:'Con Ry', yt:'', archivo:'', vertical:true},
+  {titulo:'Cómo grabar con el celular', quien:'Con Sofi', yt:'', archivo:'', vertical:true, poster:'25-ritual-aceite-facial'},
+  {titulo:'Cómo subir una historia o un reel', quien:'Con Sofi', yt:'', archivo:'', vertical:true, poster:'27-ritual-gua-sha'},
+  {titulo:'Cómo contar tu experiencia', quien:'Con Ry', yt:'', archivo:'', vertical:true, poster:'13-unboxing-melena'},
+  {titulo:'La Línea Negra, explicada', quien:'Con Ry', yt:'', archivo:'', vertical:true, poster:'19-cola-de-pavo-macro'},
 ];
 
 const IMG = 'https://acdn-us.mitiendanube.com/stores/004/998/152/products/';
@@ -349,15 +374,18 @@ document.getElementById('listaVideos').innerHTML = VIDEOS.map((v, i) => {
   let dentro;
   if (v.yt) dentro = `<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt=""><button class="play" data-yt="${v.yt}" aria-label="Reproducir"><span></span></button>`;
   else if (v.archivo) dentro = `<video src="${v.archivo}" controls playsinline preload="metadata"></video>`;
-  else dentro = `<div class="pronto"><img src="${LOGO}" alt=""><small>Próximamente</small></div>`;
+  else dentro = (v.poster ? `<img class="poster" src="img/book/min/${v.poster}.webp" alt="" loading="lazy">` : '') + `<div class="pronto${v.poster ? ' sobre-foto' : ''}"><img src="${LOGO}" alt=""><small>Próximamente</small></div>`;
   return `<div class="video"><div class="${cls}">${dentro}</div><h4>${v.titulo}</h4><div class="quien">${v.quien}</div></div>`;
 }).join('');
 document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {
   b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 }));
 
+const BANNERS = {negra:'08-portada-linea-negra', blanca:'26-jojoba-cabello'};
 function mostrarLinea(l) {
   const L = LINEAS[l];
+  document.getElementById('bannerLinea').src = 'img/book/' + BANNERS[l] + '.webp';
+  document.querySelector('.banner-linea').className = 'banner-linea ' + l;
   document.getElementById('introLinea').innerHTML = L.intro;
   document.getElementById('listaProductos').innerHTML = L.items.map(p => `
     <div class="prod">
@@ -374,7 +402,43 @@ function mostrarLinea(l) {
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => mostrarLinea(b.dataset.l)));
-mostrarLinea('negra');
+mostrarLinea(new URLSearchParams(location.search).get('linea') === 'blanca' ? 'blanca' : 'negra');
+
+/* ===== GALERÍA (book de embajadoras) =====
+   Las fotos viven en img/book/ (web), img/book/min/ (miniaturas) e img/book/jpg/ (para descargar). */
+const BOOK = [
+  ['Portadas', ['01-portada-cajas-piedra','02-portada-cajas-satin','03-portada-seis-frascos','04-portada-melena-caja','05-portada-dualidad-kaya','06-portada-packaging-dorado','07-portada-botanica-cajas','08-portada-linea-negra']],
+  ['Packaging', ['09-melena-caja-terciopelo','10-cordyceps-caja-piedra','11-reishi-caja-pizarra','12-melena-caja-vertical','13-unboxing-melena','14-detalle-cajas-logo','15-kit-botanico-cenital']],
+  ['Adaptógenos', ['16-linea-negra-pedestales','17-melena-cordyceps-reishi','18-reishi-cola-de-pavo-shiitake','19-cola-de-pavo-macro']],
+  ['Ingredientes', ['20-ingredientes-banner','21-ingredientes-macro','22-ingredientes-cenital']],
+  ['Cosmética', ['23-portada-jojoba-blanca','24-jojoba-rodillo','25-ritual-aceite-facial','26-jojoba-cabello','27-ritual-gua-sha','28-rodillo-onix']],
+  ['Dualidad', ['29-yin-yang-cajas','30-portada-cierre-dualidad']],
+];
+/* proporción ancho/alto de cada foto, para armar filas parejas */
+const PROP = {'01':3,'02':3,'03':1.78,'04':1.78,'05':1.78,'06':2.5,'07':1.78,'08':3,'09':.8,'10':.8,'11':1,'12':1,'13':.8,'14':1,'15':1,
+  '16':1.78,'17':1,'18':1.5,'19':.8,'20':1.78,'21':1,'22':.8,'23':1.78,'24':1,'25':.8,'26':1.5,'27':.8,'28':1,'29':1.78,'30':3};
+const nombreFoto = f => f.replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const TODAS = BOOK.flatMap(([, fs]) => fs);
+document.getElementById('galeria').innerHTML = BOOK.map(([cat, fs]) => `
+  <h3 class="gal-cat">${cat}</h3>
+  <div class="gal">${fs.map(f => `<button class="gal-it" data-f="${f}" style="--ar:${PROP[f.slice(0,2)] || 1}"><img src="img/book/min/${f}.webp" alt="${nombreFoto(f)}" loading="lazy"></button>`).join('')}</div>`).join('');
+const visor = document.getElementById('visor');
+let actual = 0;
+function abrir(i) {
+  actual = (i + TODAS.length) % TODAS.length;
+  const f = TODAS[actual];
+  document.getElementById('visorImg').src = 'img/book/' + f + '.webp';
+  document.getElementById('visorTit').textContent = nombreFoto(f);
+  const a = document.getElementById('visorBajar'); a.href = 'img/book/jpg/' + f + '.jpg'; a.setAttribute('download', 'Kaya-' + f + '.jpg');
+  visor.hidden = false; document.body.style.overflow = 'hidden';
+}
+function cerrar() { visor.hidden = true; document.body.style.overflow = ''; }
+document.querySelectorAll('.gal-it').forEach(b => b.addEventListener('click', () => abrir(TODAS.indexOf(b.dataset.f))));
+visor.querySelector('.v-cerrar').addEventListener('click', cerrar);
+visor.querySelector('.v-ant').addEventListener('click', () => abrir(actual - 1));
+visor.querySelector('.v-sig').addEventListener('click', () => abrir(actual + 1));
+visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+document.addEventListener('keydown', e => { if (visor.hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') abrir(actual - 1); if (e.key === 'ArrowRight') abrir(actual + 1); });
 
 const toast = document.getElementById('toast');
 document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', async () => {
@@ -387,13 +451,13 @@ document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', as
 </script>
 <div class="selector-tema" id="selectorTema">
   <span>Versión</span>
-  <button data-t="bordo">Bordó</button>
   <button data-t="premium">Blanco y negro</button>
+  <button data-t="bordo">Bordó</button>
 </div>
 <script>
 document.querySelectorAll('#selectorTema button').forEach(function(b){
   if(b.dataset.t===window.KAYA_TEMA)b.classList.add('on');
-  b.addEventListener('click',function(){localStorage.setItem('kayaTema',b.dataset.t);location.href=location.pathname+'?tema='+b.dataset.t+location.hash;});
+  b.addEventListener('click',function(){localStorage.setItem('kayaTemaV2',b.dataset.t);location.href=location.pathname+'?tema='+b.dataset.t+location.hash;});
 });
 </script>
 </body>
